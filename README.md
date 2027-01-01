@@ -44,9 +44,9 @@ keywords. When changing entry points, keep Rollup outputs and the package's
 
 ```shell
 bun test
-bun tsc --noEmit
+bun tsc
 bun rollup -c
-bun eslint 'src/**/*.ts'
+bun eslint src specs
 bun prettier . --check
 bun remark . --quiet --frail
 
@@ -80,7 +80,7 @@ permissions and branch rules for the publishing identity. Pull requests and
 auto-merge must be enabled if you keep the Dependabot auto-merge workflow.
 
 Release runs after a successful `Spec` push check on the current `main`
-revision, repeats quality checks and builds the package before publication.
+revision and builds the package before publication.
 The supplied configuration maps `feat` to a minor release and `fix` to a patch;
 `docs`, `ci` and `chore` alone do not publish a version.
 
